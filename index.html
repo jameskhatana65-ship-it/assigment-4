@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt Quizzer - Quiz Game</title>
+</head>
+
+<body>
+
+    <h1>Prompt Quizzer - A Quiz Game</h1>
+    <p>Welcome to the JavaScript Quiz Game!</p>
+    <button onclick="runQuiz()">Start Quiz</button>
+
+    <script>
+
+        // Quiz questions array
+        const quizQuestions = [
+            {
+                question: "Which language structure a web page?",
+                answer: "HTML"
+            },
+            {
+                question: "Which language styles a web page?",
+                answer: "CSS"
+            },
+            {
+                question: "Which tag creates a hyperlink?",
+                answer: "<a>"
+            },
+            {
+                question: "Which css property changes text color?",
+                answer: "color"
+            },
+            {
+                question: "Which language is used for web development?",
+                answer: "JavaScript"
+            }
+        ];
+
+        // Function to run the quiz
+        function runQuiz() {
+
+            let score = 0;
+
+            // Loop through all questions
+            for (let i = 0; i < quizQuestions.length; i++) {
+
+                // Display question and take user input
+                let userAnswer = prompt(quizQuestions[i].question);
+
+                // Handle cancelled input
+                if (userAnswer === null) {
+                    userAnswer = "";
+                }
+
+                // Normalize user input
+                userAnswer = userAnswer.toLowerCase().trim();
+
+                // Check answer
+                if (userAnswer ===
+                    quizQuestions[i].answer.toLowerCase().trim()) {
+
+                    alert("Correct!");
+
+                    score++;
+
+                } else {
+
+                    alert(
+                        "Wrong! The correct answer is: " +
+                        quizQuestions[i].answer
+                    );
+
+                }
+            }
+
+            // Display final score
+            alert(
+                "Quiz Over! Your final score is " +
+                score + " out of " + quizQuestions.length
+            );
+
+        }
+
+    </script>
+
+</body>
+</html>
